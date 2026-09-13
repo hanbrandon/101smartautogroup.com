@@ -1,6 +1,7 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { featuredDeal } from './lib/sanity/schemas/featuredDeal';
+import { galleryFolder } from './lib/sanity/schemas/galleryFolder';
 
 export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || '0wr4b0hj';
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
@@ -13,6 +14,6 @@ export default defineConfig({
   dataset,
   plugins: [structureTool()],
   schema: {
-    types: [featuredDeal],
+    types: [featuredDeal, galleryFolder],
   },
 });

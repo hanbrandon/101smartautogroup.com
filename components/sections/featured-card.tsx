@@ -3,19 +3,28 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ZoomIn } from 'lucide-react';
-import { getFeaturedDeals, DealItem, DEFAULT_DEALS } from '@/lib/sanity/queries';
+import { getGalleryImages, GalleryImage, DEFAULT_GALLERY_IMAGES } from '@/lib/sanity/queries';
 
 export const FeaturedCard = () => {
-  const [deals, setDeals] = useState<DealItem[]>(DEFAULT_DEALS);
+  const [images, setImages] = useState<GalleryImage[]>(DEFAULT_GALLERY_IMAGES);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
-    getFeaturedDeals().then((data) => {
+    getGalleryImages().then((data) => {
       if (data && data.length > 0) {
-        setDeals(data);
+        setImages(data);
       }
     });
   }, []);
+
+  // Dynamic grid columns based on image count
+  const gridCols = images.length === 1
+    ? 'grid-cols-1'
+    : images.length === 2
+      ? 'grid-cols-1 md:grid-cols-2'
+      : images.length === 3
+        ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+        : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
 
   return (
     <section className="py-20 scroll-mt-24" id="gallery">
@@ -25,20 +34,20 @@ export const FeaturedCard = () => {
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter">Exclusive Featured Vehicles</h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {deals.map((deal, idx) => (
+        <div className={`grid ${gridCols} gap-8`}>
+          {images.map((img, idx) => (
             <motion.div
-              key={deal._id || idx}
+              key={img._key || idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              onClick={() => setSelectedImage(deal.image)}
+              onClick={() => setSelectedImage(img.image)}
               className="relative aspect-video rounded-[32px] overflow-hidden group cursor-pointer bg-white/5"
             >
               <img
-                src={deal.image}
-                alt={deal.title}
+                src={img.image}
+                alt={img.alt}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
 
@@ -47,6 +56,12 @@ export const FeaturedCard = () => {
                   <ZoomIn size={32} />
                 </div>
               </div>
+
+              {img.caption && (
+                <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                  <p className="text-white text-sm font-medium">{img.caption}</p>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>
@@ -87,3 +102,4 @@ export const FeaturedCard = () => {
     </section>
   );
 };
+
