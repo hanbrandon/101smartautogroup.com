@@ -138,21 +138,7 @@ export const Hero = () => {
                             <ArrowUpRight className="w-4 h-4 shrink-0 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </a>
 
-                        {/* 3. Email */}
-                        <a
-                            href={email ? `mailto:${email}` : '#contact'}
-                            className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-theme-surface hover:bg-theme-surface-muted border border-theme-border hover:border-theme-accent text-theme-fg rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all cursor-pointer group"
-                        >
-                            <span className="inline-flex items-center gap-2.5 min-w-0">
-                                <Mail className="w-4 h-4 shrink-0 text-theme-accent" />
-                                <span className="truncate">
-                                    {email || t.hero.ctaEmail}
-                                </span>
-                            </span>
-                            <ArrowUpRight className="w-4 h-4 shrink-0 text-theme-fg-subtle group-hover:text-theme-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                        </a>
-
-                        {/* 4. KakaoTalk (Desktop: QR Modal / Mobile: Direct Open Chat) */}
+                        {/* 3. KakaoTalk (Desktop: QR Modal / Mobile: Direct Open Chat) */}
                         <a
                             href={KAKAO_OPEN_CHAT_URL}
                             target="_blank"
@@ -175,6 +161,20 @@ export const Hero = () => {
                                 </span>
                             </span>
                             <ArrowUpRight className="w-4 h-4 shrink-0 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </a>
+
+                        {/* 4. Email */}
+                        <a
+                            href={email ? `mailto:${email}` : '#contact'}
+                            className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-theme-surface hover:bg-theme-surface-muted border border-theme-border hover:border-theme-accent text-theme-fg rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all cursor-pointer group"
+                        >
+                            <span className="inline-flex items-center gap-2.5 min-w-0">
+                                <Mail className="w-4 h-4 shrink-0 text-theme-accent" />
+                                <span className="truncate">
+                                    {email || t.hero.ctaEmail}
+                                </span>
+                            </span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 text-theme-fg-subtle group-hover:text-theme-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </a>
                     </div>
                 </motion.div>

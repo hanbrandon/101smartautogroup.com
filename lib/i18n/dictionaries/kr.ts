@@ -35,13 +35,13 @@ export const kr: Dictionary = {
   },
   hero: {
     badgeRole: "LA & OC | 자동차 딜러 & 오토 리스",
-    titleLine1: "LA & OC",
-    titleLine1Break: "",
+    titleLine1: "로스엔젤레스 & ",
+    titleLine1Break: "오렌지 카운티",
     titleLine2: "프리미엄 자동차",
-    titleLine2Break: "리스 · 구매 전문",
+    titleLine2Break: "리스 & 구입 전문",
     subtitle: "럭셔리 차량 소싱, 최적의 리스·융자, 트레이드 인 및 자택 딜리버리까지 원스톱 지원.",
     scrollToExplore: "아래로 스크롤하여 살펴보기",
-    ctaSpecialDeals: "이달의 스페셜 딜",
+    ctaSpecialDeals: "이달의 스페셜",
     ctaEmail: "이메일 문의",
     ctaPhone: "전화 상담",
     ctaKakao: "카톡 아이디 kai00225",
@@ -50,7 +50,7 @@ export const kr: Dictionary = {
     headingLine1: "나에게 딱 맞는 차를 찾는 과정도",
     headingLine2: "드라이브처럼 매끄럽고",
     headingLine3: "기분 좋아야 합니다.",
-    missionTitle: "우리의 미션.",
+    missionTitle: "고객을 위한 우리의 약속.",
     missionBody:
       "로스앤젤레스와 오렌지카운티의 프리미엄 자동차 딜러 제이크 김(Jake Kim)은 투명하고 번거로움 없는 차량 구매 및 리스 경험을 제공합니다. 고객님의 라이프스타일과 예산에 딱 맞는 최적의 조건을 직접 협상해 드립니다.",
     expertiseTitle: "전문성과 노하우.",
@@ -62,7 +62,7 @@ export const kr: Dictionary = {
   },
   featured: {
     eyebrow: "한정 특가 프로모션",
-    heading: "이달의 스페셜 딜",
+    heading: "이달의 스페셜",
     enlargedAlt: "101 Auto Group 추천 차량 확대 이미지",
   },
   instagram: {
@@ -160,7 +160,7 @@ export const kr: Dictionary = {
         title: "정밀 검수",
         description:
           "계약 진행 전 차량 상태, 정비·사고 이력, 시세 적정성 및 금융 조건을 다각도로 철저히 검증합니다.",
-        features: ["다항목 상태 점검", "정비·사고 이력 조회", "가격 적정성 검토"],
+        features: ["다양한 항목의 상태 점검", "정비·사고 이력 조회", "가격 적정성 검토"],
       },
       {
         id: "04",
