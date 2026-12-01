@@ -80,7 +80,7 @@ export default async function LangLayout({
 
   return (
     <I18nProvider locale={lang} dictionary={dictionary}>
-      {children}
+      <div data-locale={lang}>{children}</div>
     </I18nProvider>
   );
 }

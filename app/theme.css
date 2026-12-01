@@ -42,4 +42,13 @@
   --theme-accent-glow: color-mix(in srgb, var(--theme-accent) 22%, transparent);
   --theme-glass-bg: color-mix(in srgb, var(--theme-bg) 82%, transparent);
   --theme-overlay-bg: color-mix(in srgb, var(--theme-fg) 45%, transparent);
+
+  /* --------------------------------------------------------------------------
+   * 7. 한국어 페이지 타이포그래피 설정 (/kr 전용 띄어쓰기 & 행간)
+   * -------------------------------------------------------------------------- */
+  --kr-word-spacing: 0.1em;
+  --kr-heading-word-spacing: 0.16em;
+  --kr-body-line-height: 1.85;
+  --kr-heading-line-height: 1.4;
+  --kr-subheading-line-height: 1.5;
 }
