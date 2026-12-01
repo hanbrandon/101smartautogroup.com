@@ -1,16 +1,104 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, X } from 'lucide-react';
+import { X, Globe, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/components/providers/i18n-provider';
+import { stripLocalePrefix, type Locale } from '@/lib/i18n/config';
 
 interface NavbarProps {
     currentTime: string;
     onContactClick?: () => void;
 }
 
+const LANGUAGE_OPTIONS: { code: Locale; label: string; short: string }[] = [
+    { code: 'en', label: 'English', short: 'EN' },
+    { code: 'kr', label: '한국어', short: 'KR' },
+];
+
+const LanguageDropdown = ({
+    locale,
+    label,
+    onSelect,
+    compact = false,
+}: {
+    locale: Locale;
+    label: string;
+    onSelect: (next: Locale) => void;
+    compact?: boolean;
+}) => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (ref.current && !ref.current.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () =>
+            document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    return (
+        <div ref={ref} className="relative">
+            <button
+                type="button"
+                onClick={() => setOpen((prev) => !prev)}
+                aria-label={label}
+                aria-expanded={open}
+                className={cn(
+                    'flex items-center justify-center bg-theme-glass backdrop-blur-2xl border border-theme-border text-theme-fg hover:border-theme-accent hover:text-theme-accent transition-all active:scale-95 cursor-pointer shadow-sm',
+                    compact
+                        ? 'h-[48px] w-[48px] rounded-[16px]'
+                        : 'h-[54px] w-[54px] rounded-[20px]',
+                )}
+            >
+                <Globe size={compact ? 18 : 20} />
+            </button>
+
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                        transition={{ duration: 0.18, ease: 'easeOut' }}
+                        className="absolute right-0 mt-2 w-40 bg-theme-surface-elevated border border-theme-border rounded-2xl shadow-xl p-1.5 z-[120]"
+                    >
+                        {LANGUAGE_OPTIONS.map((option) => {
+                            const active = locale === option.code;
+                            return (
+                                <button
+                                    key={option.code}
+                                    type="button"
+                                    onClick={() => {
+                                        setOpen(false);
+                                        onSelect(option.code);
+                                    }}
+                                    className={cn(
+                                        'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer',
+                                        active
+                                            ? 'bg-theme-accent-soft text-theme-accent font-bold'
+                                            : 'text-theme-fg-muted hover:bg-theme-surface hover:text-theme-fg',
+                                    )}
+                                >
+                                    <span>{option.label}</span>
+                                    {active && <Check size={14} />}
+                                </button>
+                            );
+                        })}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+};
+
 export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
+    const { locale, t, localizePath, switchLocale } = useI18n();
     const [isOpen, setIsOpen] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
     const phone = process.env.NEXT_PUBLIC_PHONE;
@@ -29,51 +117,97 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
 
     const menuItems = [
         {
-            name: 'Home',
-            href: '/',
+            name: t.nav.home,
+            rawHref: '/',
+            href: localizePath('/'),
             img: '/images/menu/home.png',
         },
         {
-            name: 'Gallery',
-            href: '/#gallery',
+            name: t.nav.gallery,
+            rawHref: '/#gallery',
+            href: localizePath('/#gallery'),
             img: '/images/menu/gallery.png',
         },
         {
-            name: 'Process',
-            href: '/#process',
+            name: t.nav.process,
+            rawHref: '/#process',
+            href: localizePath('/#process'),
             img: '/images/menu/process.png',
         },
         {
-            name: 'Services',
-            href: '/#services',
+            name: t.nav.services,
+            rawHref: '/#services',
+            href: localizePath('/#services'),
             img: '/images/menu/services.png',
         },
         {
-            name: 'FAQ',
-            href: '/#faq',
+            name: t.nav.faq,
+            rawHref: '/#faq',
+            href: localizePath('/#faq'),
             img: '/images/menu/services.png',
         },
         {
-            name: 'Contact Us',
-            href: '/#contact',
+            name: t.nav.contactUs,
+            rawHref: '/#contact',
+            href: localizePath('/#contact'),
             img: '/images/menu/process.png',
         },
         {
-            name: 'Credit Application',
-            href: '/credit-application',
+            name: t.nav.creditApplication,
+            rawHref: '/credit-application',
+            href: localizePath('/credit-application'),
             img: '/images/menu/credit.png',
         },
     ];
+
+    const handleNavClick = (
+        e: React.MouseEvent<HTMLAnchorElement>,
+        item: (typeof menuItems)[number],
+    ) => {
+        const isHomePage = stripLocalePrefix(window.location.pathname) === '/';
+        if (item.rawHref === '/') {
+            setIsOpen(false);
+        } else if (item.rawHref.startsWith('/#')) {
+            if (isHomePage) {
+                e.preventDefault();
+                setIsOpen(false);
+                const targetHash = item.rawHref.replace('/', '');
+                if (window.location.hash === targetHash) {
+                    const id = targetHash.replace('#', '');
+                    const element = document.getElementById(id);
+                    if (element) {
+                        const top =
+                            element.getBoundingClientRect().top + window.scrollY;
+                        window.scrollTo({
+                            top: top - 40,
+                            behavior: 'smooth',
+                        });
+                    }
+                } else {
+                    window.location.hash = targetHash.replace('#', '');
+                }
+            } else {
+                setIsOpen(false);
+                window.location.href = item.href;
+            }
+        } else {
+            setIsOpen(false);
+            window.location.href = item.href;
+        }
+    };
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-[100] px-6 py-6 pointer-events-none">
             <div className="max-w-[1800px] mx-auto flex items-center justify-between relative pointer-events-auto">
                 {/* Left: Logo */}
-                <a href="/" className="flex flex-col items-center group py-1">
-                    <span className="font-bold text-[18px] md:text-[20px] tracking-[-0.03em] text-red-600 uppercase leading-none text-center">
+                <a
+                    href={localizePath('/')}
+                    className="flex flex-col items-center group py-1"
+                >
+                    <span className="font-bold text-[18px] md:text-[20px] tracking-[-0.03em] text-theme-accent uppercase leading-none text-center">
                         101 Auto Group
                     </span>
-                    <span className="text-[10px] font-black text-white uppercase tracking-[0.3em] mt-1 text-center">
+                    <span className="text-[10px] font-black text-theme-fg uppercase tracking-[0.3em] mt-1 text-center">
                         {process.env.NEXT_PUBLIC_MANAGER_NAME || 'Jake Kim'}
                     </span>
                 </a>
@@ -96,7 +230,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                             ease: [0.16, 1, 0.3, 1],
                         }}
                         className={cn(
-                            'bg-[#222222]/20 backdrop-blur-2xl overflow-hidden shadow-2xl',
+                            'bg-theme-glass backdrop-blur-2xl border border-theme-border overflow-hidden shadow-lg',
                             isOpen ? 'rounded-[32px]' : 'rounded-[20px]',
                         )}
                     >
@@ -106,7 +240,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                             className="w-full flex items-center justify-center h-[56px] relative group cursor-pointer"
                         >
                             <div className="flex items-center gap-[12px]">
-                                <div className="text-white opacity-80">
+                                <div className="text-theme-fg opacity-80">
                                     <GridIcon />
                                 </div>
                                 <div className="relative overflow-hidden h-[18px]">
@@ -118,11 +252,11 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                                 : 'group-hover:-translate-y-1/2',
                                         )}
                                     >
-                                        <span className="text-[18px] font-bold text-white tracking-[-0.03em] uppercase leading-[18px] h-[18px] block">
-                                            Menu
+                                        <span className="text-[18px] font-bold text-theme-fg tracking-[-0.03em] uppercase leading-[18px] h-[18px] block">
+                                            {t.nav.menu}
                                         </span>
-                                        <span className="text-[18px] font-bold text-red-500 tracking-[-0.03em] uppercase leading-[18px] h-[18px] block">
-                                            Menu
+                                        <span className="text-[18px] font-bold text-theme-accent tracking-[-0.03em] uppercase leading-[18px] h-[18px] block">
+                                            {t.nav.menu}
                                         </span>
                                     </div>
                                 </div>
@@ -138,49 +272,18 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                     exit={{ opacity: 0 }}
                                     className="flex flex-col gap-1 pb-2 px-2 w-[340px]"
                                 >
-                                    <div className="h-[1px] bg-white/10 -mx-2 mb-2" />
+                                    <div className="h-[1px] bg-theme-border -mx-2 mb-2" />
                                     {menuItems.map((item) => (
                                         <a
-                                            key={item.name}
+                                            key={item.rawHref}
                                             href={item.href}
-                                            onClick={(e) => {
-                                                const isHomePage = window.location.pathname === '/';
-                                                if (item.href === '/') {
-                                                    setIsOpen(false);
-                                                    // Do NOT prevent default: allows standard browser refresh/navigation like the navbar logo
-                                                } else if (item.href.startsWith('/#')) {
-                                                    if (isHomePage) {
-                                                        e.preventDefault();
-                                                        setIsOpen(false);
-                                                        const targetHash = item.href.replace('/', ''); // e.g. "#hero" or "#gallery"
-                                                        if (window.location.hash === targetHash) {
-                                                            const id = targetHash.replace('#', '');
-                                                            const element = document.getElementById(id);
-                                                            if (element) {
-                                                                const top = element.getBoundingClientRect().top + window.scrollY;
-                                                                window.scrollTo({ 
-                                                                    top: top - 40, 
-                                                                    behavior: 'smooth' 
-                                                                });
-                                                            }
-                                                        } else {
-                                                            window.location.hash = targetHash.replace('#', '');
-                                                        }
-                                                    } else {
-                                                        setIsOpen(false);
-                                                        window.location.href = item.href;
-                                                    }
-                                                } else {
-                                                    setIsOpen(false);
-                                                    window.location.href = item.href;
-                                                }
-                                            }}
-                                            className="flex items-center justify-between px-5 py-4 rounded-2xl hover:bg-white/5 transition-colors group"
+                                            onClick={(e) => handleNavClick(e, item)}
+                                            className="flex items-center justify-between px-5 py-4 rounded-2xl hover:bg-theme-surface-muted transition-colors group"
                                         >
-                                            <span className="text-[20px] font-medium text-white/60 group-hover:text-white transition-colors tracking-tight">
+                                            <span className="text-[20px] font-medium text-theme-fg-muted group-hover:text-theme-fg transition-colors tracking-tight">
                                                 {item.name}
                                             </span>
-                                            <div className="w-16 h-11 rounded-xl overflow-hidden bg-white/5 relative opacity-40 group-hover:opacity-100 transition-opacity">
+                                            <div className="w-16 h-11 rounded-xl overflow-hidden bg-theme-surface-muted relative opacity-70 group-hover:opacity-100 transition-opacity">
                                                 <img
                                                     src={item.img}
                                                     alt=""
@@ -190,17 +293,17 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                         </a>
                                     ))}
 
-                                    <div className="p-5 bg-white/[0.02] border-t border-white/5 rounded-b-[24px]">
+                                    <div className="p-5 bg-theme-surface border-t border-theme-border rounded-b-[24px]">
                                         <div className="flex flex-col gap-3">
-                                            <span className="text-[11px] font-medium uppercase tracking-widest text-white/20">
-                                                Social media
+                                            <span className="text-[11px] font-medium uppercase tracking-widest text-theme-fg-subtle">
+                                                {t.nav.socialMedia}
                                             </span>
                                             <div className="flex flex-col gap-1">
                                                 <a
                                                     href="https://www.facebook.com/kim.jake.315/"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                                    className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                                 >
                                                     Facebook
                                                 </a>
@@ -208,7 +311,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                                     href="https://www.instagram.com/goldenkeyautogroup/"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                                    className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                                 >
                                                     Instagram
                                                 </a>
@@ -216,7 +319,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                                     href="https://www.threads.net/@goldenkeyautogroup"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                                    className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                                 >
                                                     Threads
                                                 </a>
@@ -224,7 +327,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                                     href="https://x.com/goldenkeyauto"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                                    className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                                 >
                                                     The X
                                                 </a>
@@ -237,13 +340,19 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                     </motion.div>
                 </div>
 
-                {/* Mobile: Toggle Button */}
-                <div className="md:hidden">
+                {/* Mobile: Globe Language Dropdown + Toggle Button */}
+                <div className="md:hidden flex items-center gap-2">
+                    <LanguageDropdown
+                        locale={locale}
+                        label={t.nav.language}
+                        onSelect={switchLocale}
+                        compact
+                    />
                     <button
                         onClick={() => setIsOpen(!isOpen)}
-                        className="h-[56px] px-6 bg-[#222222]/40 backdrop-blur-2xl rounded-[20px] flex items-center gap-3 text-white font-bold shadow-xl pointer-events-auto transition-all active:scale-95 cursor-pointer"
+                        className="h-[48px] px-5 bg-theme-glass backdrop-blur-2xl border border-theme-border rounded-[16px] flex items-center gap-2.5 text-theme-fg font-bold shadow-md pointer-events-auto transition-all active:scale-95 cursor-pointer"
                     >
-                        <div className="text-white opacity-80">
+                        <div className="text-theme-fg opacity-80">
                             {isOpen ? <X size={18} /> : <GridIcon />}
                         </div>
                         <div className="relative overflow-hidden h-[18px]">
@@ -255,11 +364,11 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                         : 'translate-y-0',
                                 )}
                             >
-                                <span className="text-[16px] font-bold text-white tracking-tight uppercase leading-[18px] h-[18px] block">
-                                    Menu
+                                <span className="text-[15px] font-bold text-theme-fg tracking-tight uppercase leading-[18px] h-[18px] block">
+                                    {t.nav.menu}
                                 </span>
-                                <span className="text-[16px] font-bold text-white tracking-tight uppercase leading-[18px] h-[18px] block">
-                                    Close
+                                <span className="text-[15px] font-bold text-theme-fg tracking-tight uppercase leading-[18px] h-[18px] block">
+                                    {t.nav.close}
                                 </span>
                             </div>
                         </div>
@@ -278,51 +387,20 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                 damping: 25,
                                 stiffness: 200,
                             }}
-                            className="md:hidden fixed top-[100px] left-6 right-6 bg-[#111111]/80 backdrop-blur-2xl rounded-[32px] border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.5)] overflow-hidden pointer-events-auto z-[101]"
+                            className="md:hidden fixed top-[92px] left-6 right-6 bg-theme-surface-elevated/95 backdrop-blur-2xl rounded-[32px] border border-theme-border shadow-2xl overflow-hidden pointer-events-auto z-[101]"
                         >
                             <div className="flex flex-col p-2">
                                 {menuItems.map((item) => (
                                     <a
-                                        key={item.name}
+                                        key={item.rawHref}
                                         href={item.href}
-                                        onClick={(e) => {
-                                            const isHomePage = window.location.pathname === '/';
-                                            if (item.href === '/') {
-                                                setIsOpen(false);
-                                                // Do NOT prevent default: allows standard browser refresh/navigation like the navbar logo
-                                            } else if (item.href.startsWith('/#')) {
-                                                if (isHomePage) {
-                                                    e.preventDefault();
-                                                    setIsOpen(false);
-                                                    const targetHash = item.href.replace('/', ''); // e.g. "#hero" or "#gallery"
-                                                    if (window.location.hash === targetHash) {
-                                                        const id = targetHash.replace('#', '');
-                                                        const element = document.getElementById(id);
-                                                        if (element) {
-                                                            const top = element.getBoundingClientRect().top + window.scrollY;
-                                                            window.scrollTo({ 
-                                                                top: top - 40, 
-                                                                behavior: 'smooth' 
-                                                            });
-                                                        }
-                                                    } else {
-                                                        window.location.hash = targetHash.replace('#', '');
-                                                    }
-                                                } else {
-                                                    setIsOpen(false);
-                                                    window.location.href = item.href;
-                                                }
-                                            } else {
-                                                setIsOpen(false);
-                                                window.location.href = item.href;
-                                            }
-                                        }}
-                                        className="flex items-center justify-between px-6 py-3 rounded-2xl hover:bg-white/5 transition-colors group"
+                                        onClick={(e) => handleNavClick(e, item)}
+                                        className="flex items-center justify-between px-6 py-3 rounded-2xl hover:bg-theme-surface-muted transition-colors group"
                                     >
-                                        <span className="text-[18px] font-medium text-white/60 group-hover:text-white transition-colors tracking-tight">
+                                        <span className="text-[18px] font-medium text-theme-fg-muted group-hover:text-theme-fg transition-colors tracking-tight">
                                             {item.name}
                                         </span>
-                                        <div className="w-14 h-10 rounded-xl overflow-hidden bg-white/5 relative opacity-60 group-hover:opacity-100 transition-opacity">
+                                        <div className="w-14 h-10 rounded-xl overflow-hidden bg-theme-surface-muted relative opacity-80 group-hover:opacity-100 transition-opacity">
                                             <img
                                                 src={item.img}
                                                 alt=""
@@ -333,17 +411,17 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                 ))}
                             </div>
 
-                            <div className="p-4 bg-white/[0.02] border-t border-white/5 flex items-end justify-between mt-1">
+                            <div className="p-4 bg-theme-surface border-t border-theme-border flex items-end justify-between mt-1">
                                 <div className="flex flex-col gap-2">
-                                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">
-                                        Social media
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-theme-fg-subtle">
+                                        {t.nav.socialMedia}
                                     </span>
                                     <div className="flex flex-col gap-1">
                                         <a
                                             href="https://www.facebook.com/kim.jake.315/"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                            className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                         >
                                             Facebook
                                         </a>
@@ -351,7 +429,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                             href="https://www.instagram.com/goldenkeyautogroup/"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                            className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                         >
                                             Instagram
                                         </a>
@@ -359,7 +437,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                             href="https://www.threads.net/@goldenkeyautogroup"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                            className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                         >
                                             Threads
                                         </a>
@@ -367,7 +445,7 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                             href="https://x.com/goldenkeyauto"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-[14px] font-medium text-white/40 hover:text-white transition-colors"
+                                            className="text-[14px] font-medium text-theme-fg-muted hover:text-theme-accent transition-colors"
                                         >
                                             The X
                                         </a>
@@ -380,30 +458,38 @@ export const Navbar = ({ currentTime, onContactClick }: NavbarProps) => {
                                     onClick={() => {
                                         setIsOpen(false);
                                     }}
-                                    className="flex items-center gap-2 bg-white text-black px-4 py-2.5 rounded-full font-bold text-[12px] shadow-[0_10px_30px_rgba(255,255,255,0.1)] active:scale-95 transition-all group shrink-0 whitespace-nowrap cursor-pointer"
+                                    className="flex items-center gap-2 bg-theme-primary text-theme-primary-fg hover:bg-theme-accent hover:text-theme-accent-fg px-4 py-2.5 rounded-full font-bold text-[12px] shadow-md active:scale-95 transition-all group shrink-0 whitespace-nowrap cursor-pointer"
                                 >
                                     <div className="w-3.5 h-3.5">
                                         <SparkleIcon />
                                     </div>
-                                    <span>{phone || 'Get in touch'}</span>
+                                    <span>{phone || t.nav.getInTouch}</span>
                                 </a>
                             </div>
                         </motion.div>
                     )}
                 </AnimatePresence>
 
-                {/* Right: CTA (Desktop Only) */}
-                <a
-                    href={phoneHref ? `tel:${phoneHref}` : undefined}
-                    className="hidden md:flex items-center gap-[12px] bg-white text-[#030303] px-10 py-4 rounded-[20px] font-bold text-[18px] tracking-[-0.03em] leading-[1.1] active:scale-95 transition-all shadow-[0_10px_30px_rgba(255,255,255,0.15)] group cursor-pointer"
-                >
-                    <div className="w-3 h-3 flex-shrink-0 transition-transform group-hover:rotate-90">
-                        <SparkleIcon />
-                    </div>
-                    <span className="group-hover:animate-[blur-pulse_1.5s_ease-in-out_forwards]">
-                        {phone || 'Get in touch'}
-                    </span>
-                </a>
+                {/* Right: Globe Language Dropdown + CTA (Desktop Only) */}
+                <div className="hidden md:flex items-center gap-3">
+                    <LanguageDropdown
+                        locale={locale}
+                        label={t.nav.language}
+                        onSelect={switchLocale}
+                    />
+
+                    <a
+                        href={phoneHref ? `tel:${phoneHref}` : undefined}
+                        className="flex items-center gap-[12px] bg-theme-primary hover:bg-theme-accent text-theme-primary-fg hover:text-theme-accent-fg px-8 py-4 rounded-[20px] font-bold text-[17px] tracking-[-0.03em] leading-[1.1] active:scale-95 transition-all shadow-md group cursor-pointer"
+                    >
+                        <div className="w-3 h-3 flex-shrink-0 transition-transform group-hover:rotate-90">
+                            <SparkleIcon />
+                        </div>
+                        <span className="group-hover:animate-[blur-pulse_1.5s_ease-in-out_forwards]">
+                            {phone || t.nav.getInTouch}
+                        </span>
+                    </a>
+                </div>
             </div>
         </nav>
     );

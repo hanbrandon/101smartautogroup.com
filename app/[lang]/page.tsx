@@ -27,43 +27,41 @@ export default function Home() {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash) {
-        const id = hash.replace('#', '');
-        if (id === 'hero') {
-          window.scrollTo({ 
-            top: 0, 
-            behavior: 'smooth' 
+        const id = hash.replace("#", "");
+        if (id === "hero") {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
           });
         } else {
           const element = document.getElementById(id);
           if (element) {
             const top = element.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ 
-              top: top - 40, // Small offset for the menu bar
-              behavior: 'smooth' 
+            window.scrollTo({
+              top: top - 40,
+              behavior: "smooth",
             });
           }
         }
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    
-    // Handle initial hash on load after a short delay for hydration
+    window.addEventListener("hashchange", handleHashChange);
+
     if (window.location.hash) {
       setTimeout(handleHashChange, 800);
     }
 
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
   const openContact = () => setIsContactOpen(true);
   const closeContact = () => setIsContactOpen(false);
 
-  // Avoid hydration mismatch by not rendering time-dependent content on server
   const currentTime = mounted ? time : "";
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans">
+    <div className="min-h-screen bg-theme-bg text-theme-fg selection:bg-theme-accent selection:text-theme-accent-fg font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript(serviceSchema)}
@@ -76,8 +74,8 @@ export default function Home() {
 
       <main>
         <Hero />
-        
-        <div className="relative z-10 bg-black shadow-[0_-50px_100px_rgba(0,0,0,0.5)]">
+
+        <div className="relative z-10 bg-theme-bg shadow-[0_-40px_80px_rgba(0,0,0,0.06)]">
           <ValueProposition />
           <FeaturedCard />
           <InstagramGallery />
@@ -90,7 +88,7 @@ export default function Home() {
       </main>
 
       <Footer currentTime={currentTime} onContactClick={openContact} />
-      
+
       <ContactDrawer isOpen={isContactOpen} onClose={closeContact} />
     </div>
   );

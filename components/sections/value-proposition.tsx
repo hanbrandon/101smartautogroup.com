@@ -1,33 +1,41 @@
 "use client";
 
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { useI18n } from '@/components/providers/i18n-provider';
 
 export const ValueProposition = () => {
+  const { t } = useI18n();
+
   return (
-    <section className="py-40">
+    <section className="py-36">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.h2 
+        <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-5xl md:text-8xl font-bold tracking-tighter leading-[0.9] mb-20 text-center md:text-left"
+          className="text-4xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.98] mb-20 text-center md:text-left text-theme-fg"
         >
-          Finding the right car <br /> should be as smooth as <br /> the drive itself.
+          {t.valueProp.headingLine1} <br /> {t.valueProp.headingLine2} <br /> {t.valueProp.headingLine3}
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-sm md:text-base text-white/50 pt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-sm md:text-base text-theme-fg-muted pt-12 border-t border-theme-border">
           <div className="space-y-4">
-            <p className="font-bold text-red-600 uppercase tracking-widest text-xs">The Mission.</p>
-            <p className="leading-relaxed">As a premium car dealer in Los Angeles and Orange County, Jake Kim provides a transparent, hassle-free car buying and leasing experience. We negotiate the best auto deals to find the perfect vehicle for your lifestyle and budget.</p>
+            <p className="font-bold text-theme-accent uppercase tracking-widest text-xs">
+              {t.valueProp.missionTitle}
+            </p>
+            <p className="leading-relaxed">{t.valueProp.missionBody}</p>
           </div>
           <div className="space-y-4">
-            <p className="font-bold text-red-600 uppercase tracking-widest text-xs">The Expertise.</p>
-            <p className="leading-relaxed">From luxury imports to reliable daily drivers, our deep understanding of the SoCal market ensures you get the best value whether you're buying, leasing, selling, or trading in your car.</p>
+            <p className="font-bold text-theme-accent uppercase tracking-widest text-xs">
+              {t.valueProp.expertiseTitle}
+            </p>
+            <p className="leading-relaxed">{t.valueProp.expertiseBody}</p>
           </div>
           <div className="space-y-4">
-            <p className="font-bold text-red-600 uppercase tracking-widest text-xs">The Advantage.</p>
-            <p className="leading-relaxed">Skip the traditional dealership waiting game. We leverage our extensive dealer network to secure exclusive auto loan rates and offer seamless door-to-door vehicle delivery directly to your home or office.</p>
+            <p className="font-bold text-theme-accent uppercase tracking-widest text-xs">
+              {t.valueProp.advantageTitle}
+            </p>
+            <p className="leading-relaxed">{t.valueProp.advantageBody}</p>
           </div>
         </div>
       </div>

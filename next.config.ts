@@ -44,6 +44,11 @@ const pageCacheHeader = {
   value: "public, max-age=0, s-maxage=31536000, stale-while-revalidate=86400",
 };
 
+const varyLocaleHeader = {
+  key: "Vary",
+  value: "Accept-Language, Cookie",
+};
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
@@ -54,10 +59,18 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/",
+        headers: [varyLocaleHeader],
+      },
+      {
+        source: "/kr",
         headers: [pageCacheHeader],
       },
       {
         source: "/credit-application",
+        headers: [varyLocaleHeader],
+      },
+      {
+        source: "/kr/credit-application",
         headers: [pageCacheHeader],
       },
       {

@@ -1,131 +1,179 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll } from 'motion/react';
-import { Shield, Zap, ArrowDown, Phone } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion } from 'motion/react';
+import { ArrowDown, ArrowUpRight, Sparkles, Mail, Phone } from 'lucide-react';
+import { useI18n } from '@/components/providers/i18n-provider';
+
+const KAKAO_OPEN_CHAT_URL = 'https://open.kakao.com/o/sS88GuZi';
 
 export const Hero = () => {
+    const { t } = useI18n();
     const heroRef = useRef<HTMLElement>(null);
-    const [isLoaded, setIsLoaded] = useState(false);
 
-    useEffect(() => {
-        // Simulating image load
-        const timer = setTimeout(() => setIsLoaded(true), 500);
-        return () => clearTimeout(timer);
-    }, []);
+    const phone = process.env.NEXT_PUBLIC_PHONE;
+    const phoneHref = phone?.replace(/[^\d+]/g, '');
+    const email = process.env.NEXT_PUBLIC_EMAIL;
 
-    const { scrollYProgress } = useScroll({
-        target: heroRef,
-        offset: ['start start', 'end start'],
-    });
+    const scrollToDeals = () => {
+        const element = document.getElementById('gallery');
+        if (element) {
+            const top = element.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+                top: top - 40,
+                behavior: 'smooth',
+            });
+        }
+    };
 
     return (
         <section
             id="hero"
             ref={heroRef}
-            className="sticky top-0 h-screen flex flex-col items-center justify-between py-10 overflow-hidden z-0 bg-black"
+            className="sticky top-0 min-h-screen flex flex-col items-center justify-between pt-28 md:pt-36 pb-8 overflow-hidden z-0 bg-theme-bg"
         >
-            <div className={`absolute inset-0 z-0 pointer-events-none transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-                {/* Desktop Background Image */}
-                <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
-                    style={{
-                        backgroundImage: 'url("/hero-desktop.png")',
-                        filter: 'brightness(0.4)'
-                    }}
-                />
-                
-                {/* Mobile Background Image */}
-                <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat block md:hidden"
-                    style={{
-                        backgroundImage: 'url("/hero-mobile.png")',
-                        filter: 'brightness(0.4)'
-                    }}
-                />
-
-                <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
-            </div>
+            {/* Subtle accent glow */}
+            <div className="absolute -top-32 right-0 w-[600px] h-[600px] bg-theme-accent-soft rounded-full blur-[140px] pointer-events-none" />
 
             {/* Top Content: HeroIntroHeading */}
-            <div className="relative z-30 w-full max-w-7xl mx-auto px-6 mt-32">
+            <div className="relative z-30 w-full max-w-7xl mx-auto px-6 my-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, ease: 'easeOut' }}
-                    className="flex flex-col items-start gap-4"
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    className="flex flex-col items-start gap-5"
                 >
-                    {/* Status Text Moved Above Title */}
-                    <div className="text-[13px] md:text-[14px] font-medium uppercase tracking-[0.2em] flex items-center gap-4">
-                        <span className="bg-gradient-to-r from-white/40 via-white to-white/40 bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer flex flex-wrap items-center gap-x-4 gap-y-1">
-                            <span className="whitespace-nowrap">101 Auto Group</span>
-                            <span className="hidden md:block w-1 h-1 rounded-full bg-white/20" />
+                    {/* Status Text Above Title */}
+                    <div className="text-[12px] md:text-[14px] font-semibold uppercase tracking-[0.16em] flex items-center gap-4">
+                        <span className="text-theme-fg-muted flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                            <span className="whitespace-nowrap text-theme-fg font-bold">
+                                101 Auto Group
+                            </span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-theme-accent" />
                             <span className="whitespace-nowrap">Jake Kim</span>
-                            <span className="w-1 h-1 rounded-full bg-white/20" />
-                            <span>LA & OC | Car Dealer & Auto Leasing</span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-theme-accent" />
+                            <span>{t.hero.badgeRole}</span>
                         </span>
                     </div>
 
-                    <h1 className="text-[40px] md:text-[48px] font-[550] leading-[1.05] text-white select-none max-w-3xl tracking-[-0.03em] normal-case antialiased [font-feature-settings:'blwf'_on,'cv09'_on,'cv03'_on,'cv04'_on,'cv11'_on]">
-                        <motion.span 
-                            animate={{ opacity: [1, 0.7, 1] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                            className="text-red-600 inline-block"
+                    <h1 className="text-[36px] sm:text-[44px] md:text-[58px] font-[650] leading-[1.12] text-theme-fg select-none max-w-3xl tracking-[-0.03em] normal-case antialiased break-keep">
+                        <motion.span
+                            animate={{ opacity: [1, 0.85, 1] }}
+                            transition={{
+                                duration: 4,
+                                repeat: Infinity,
+                                ease: 'easeInOut',
+                            }}
+                            className="text-theme-accent inline-block"
                         >
-                            Los Angeles & <br className="md:hidden" /> Orange County
-                        </motion.span> 
-                        <br />
-                        <motion.span 
-                            animate={{ opacity: [1, 0.7, 1] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                            className="text-white/60 inline-block"
-                        >
-                            Car Dealer & <br className="md:hidden" /> Auto Leasing
+                            {t.hero.titleLine1} <br className="sm:hidden" />
+                            {t.hero.titleLine1Break}
                         </motion.span>
                         <br />
-                        <motion.span 
-                            animate={{ opacity: [1, 0.6, 1] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                            className="text-[18px] md:text-[22px] opacity-60 font-medium block mt-4 leading-relaxed"
+                        <motion.span
+                            animate={{ opacity: [1, 0.85, 1] }}
+                            transition={{
+                                duration: 4,
+                                repeat: Infinity,
+                                ease: 'easeInOut',
+                                delay: 0.5,
+                            }}
+                            className="text-theme-fg inline-block"
                         >
-                            Luxury sourcing, financing, trade-in, and delivery support.
+                            {t.hero.titleLine2} <br className="sm:hidden" />
+                            {t.hero.titleLine2Break}
                         </motion.span>
-
-                        {/* Mobile Phone Button */}
-                        <div className="md:hidden mt-10 w-full">
-                            <a 
-                                href={`tel:${process.env.NEXT_PUBLIC_PHONE?.replace(/[^\d+]/g, '')}`}
-                                className="inline-flex items-center gap-3 bg-white text-[#030303] px-8 py-4 rounded-[20px] font-bold text-[16px] tracking-[-0.03em] leading-[1.1] active:scale-95 transition-all shadow-[0_10px_30px_rgba(255,255,255,0.15)] group cursor-pointer"
-                            >
-                                <div className="w-3 h-3 flex-shrink-0">
-                                    <SparkleIcon />
-                                </div>
-                                <span>{process.env.NEXT_PUBLIC_PHONE}</span>
-                            </a>
-                        </div>
                     </h1>
+
+                    <motion.p
+                        animate={{ opacity: [1, 0.85, 1] }}
+                        transition={{
+                            duration: 4,
+                            repeat: Infinity,
+                            ease: 'easeInOut',
+                            delay: 1,
+                        }}
+                        className="text-[16px] sm:text-[18px] md:text-[21px] text-theme-fg-muted font-medium max-w-2xl leading-relaxed break-keep"
+                    >
+                        {t.hero.subtitle}
+                    </motion.p>
+
+                    {/* Hero Action Buttons: Balanced 2x2 Grid on Desktop/Tablet, Clean Stack on Mobile */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 w-full max-w-xl">
+                        {/* 1. Deals of the Month */}
+                        <button
+                            type="button"
+                            onClick={scrollToDeals}
+                            className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-fg rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all shadow-md cursor-pointer group"
+                        >
+                            <span className="inline-flex items-center gap-2.5 min-w-0">
+                                <Sparkles className="w-4 h-4 shrink-0" />
+                                <span className="truncate">
+                                    {t.hero.ctaSpecialDeals}
+                                </span>
+                            </span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </button>
+
+                        {/* 2. Phone */}
+                        <a
+                            href={phoneHref ? `tel:${phoneHref}` : '#contact'}
+                            className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-theme-primary hover:bg-theme-primary-hover text-theme-primary-fg rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all shadow-sm cursor-pointer group"
+                        >
+                            <span className="inline-flex items-center gap-2.5 min-w-0">
+                                <Phone className="w-4 h-4 shrink-0" />
+                                <span className="truncate">
+                                    {phone || t.hero.ctaPhone}
+                                </span>
+                            </span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </a>
+
+                        {/* 3. Email */}
+                        <a
+                            href={email ? `mailto:${email}` : '#contact'}
+                            className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-theme-surface hover:bg-theme-surface-muted border border-theme-border hover:border-theme-accent text-theme-fg rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all cursor-pointer group"
+                        >
+                            <span className="inline-flex items-center gap-2.5 min-w-0">
+                                <Mail className="w-4 h-4 shrink-0 text-theme-accent" />
+                                <span className="truncate">
+                                    {email || t.hero.ctaEmail}
+                                </span>
+                            </span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 text-theme-fg-subtle group-hover:text-theme-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        </a>
+
+                        {/* 4. KakaoTalk */}
+                        <a
+                            href={KAKAO_OPEN_CHAT_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all shadow-sm cursor-pointer group"
+                        >
+                            <span className="inline-flex items-center gap-2.5 min-w-0">
+                                <KakaoIcon />
+                                <span className="truncate">
+                                    {t.hero.ctaKakao}
+                                </span>
+                            </span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </a>
+                    </div>
                 </motion.div>
             </div>
 
-            {/* Scroll Button - Moved to Center Bottom */}
-            <div className="relative z-30 w-full flex justify-center items-center pb-8">
+            {/* Scroll Button - Center Bottom */}
+            <div className="relative z-30 w-full flex justify-center items-center pt-10 pb-2">
                 <motion.div
                     whileHover={{ y: 5 }}
                     className="flex flex-col items-center gap-3 cursor-pointer group"
-                    onClick={() => {
-                        const element = document.getElementById('featured');
-                        if (element) {
-                            element.scrollIntoView({ behavior: 'smooth' });
-                        }
-                    }}
+                    onClick={scrollToDeals}
                 >
                     <div className="flex flex-col items-center gap-2">
-                        <span className="text-[13px] md:text-[14px] uppercase font-bold tracking-[0.2em] relative overflow-hidden">
-                            <span className="bg-gradient-to-r from-white/20 via-white to-white/20 bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer flex items-center gap-2">
-                                Scroll to explore
-                            </span>
+                        <span className="text-[12px] md:text-[13px] uppercase font-bold tracking-[0.2em] text-theme-fg-muted group-hover:text-theme-accent transition-colors">
+                            {t.hero.scrollToExplore}
                         </span>
-                        <ArrowDown className="w-3 h-4 text-white/40 group-hover:text-white transition-colors animate-bounce" />
+                        <ArrowDown className="w-3.5 h-4 text-theme-accent animate-bounce" />
                     </div>
                 </motion.div>
             </div>
@@ -133,16 +181,15 @@ export const Hero = () => {
     );
 };
 
-const SparkleIcon = () => (
+const KakaoIcon = () => (
     <svg
-        viewBox="0 0 12 12"
-        fill="none"
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="currentColor"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full"
+        className="shrink-0"
     >
-        <path
-            d="M11.762 5.697L10.043 5.205C8.469 4.762 7.238 3.531 6.795 1.958L6.302 0.238C6.252 0.115 6.132 0.035 5.999 0.035C5.866 0.035 5.747 0.115 5.696 0.238L5.205 1.958C4.762 3.531 3.531 4.762 1.958 5.205L0.238 5.697C0.102 5.735 0.009 5.859 0.009 6C0.009 6.141 0.102 6.265 0.238 6.303L1.957 6.794C3.531 7.238 4.761 8.468 5.204 10.042L5.696 11.762C5.735 11.897 5.858 11.99 5.999 11.99C6.14 11.99 6.264 11.897 6.302 11.762L6.794 10.043C7.237 8.469 8.467 7.238 10.041 6.795L11.761 6.303C11.896 6.265 11.99 6.141 11.99 6C11.99 5.859 11.896 5.735 11.761 5.697Z"
-            fill="currentColor"
-        />
+        <path d="M12 3C6.477 3 2 6.463 2 10.735c0 2.752 1.842 5.166 4.614 6.53-.153.548-.986 3.526-1.018 3.757 0 0-.02.166.088.23.108.063.235.014.235.014.31-.043 3.59-2.347 4.156-2.748.622.09 1.265.137 1.925.137 5.523 0 10-3.463 10-7.735S17.523 3 12 3z" />
     </svg>
 );

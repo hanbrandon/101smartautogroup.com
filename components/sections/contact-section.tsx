@@ -11,6 +11,7 @@ import {
     Info,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/components/providers/i18n-provider';
 
 const COLORS = [
     { name: 'White', hex: '#FFFFFF' },
@@ -25,9 +26,10 @@ const COLORS = [
     { name: 'Green', hex: '#008000' },
     { name: 'Orange', hex: '#FFA500' },
     { name: 'Other', hex: 'transparent' },
-];
+] as const;
 
 export const ContactSection = () => {
+    const { t } = useI18n();
     const [activeTab, setActiveTab] = useState<'new_car' | 'sell_car'>(
         'new_car',
     );
@@ -40,11 +42,9 @@ export const ContactSection = () => {
         email: '',
         phone: '',
         message: '',
-        // New Car Fields
         make: '',
         model: '',
         purchaseType: 'lease',
-        // Sell Car Fields
         vin: '',
         mileage: '',
         exteriorColor: '',
@@ -55,7 +55,6 @@ export const ContactSection = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Google Ads Conversion Tracking
         if (
             typeof window !== 'undefined' &&
             (window as any).gtag_report_conversion
@@ -122,102 +121,103 @@ export const ContactSection = () => {
     };
 
     const inputStyles =
-        'w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-red-500 outline-none transition-colors placeholder:text-white/20';
+        'w-full bg-theme-bg border border-theme-border rounded-2xl px-6 py-4 text-sm text-theme-fg focus:border-theme-accent outline-none transition-colors placeholder:text-theme-fg-subtle/60';
     const labelStyles =
-        'text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2 block pl-1';
+        'text-[10px] font-bold uppercase tracking-widest text-theme-fg-muted mb-2 block pl-1';
     const selectStyles =
-        'w-full bg-[#0D0D0D] border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-red-500 outline-none transition-colors appearance-none cursor-pointer';
+        'w-full bg-theme-bg border border-theme-border rounded-2xl px-6 py-4 text-sm text-theme-fg focus:border-theme-accent outline-none transition-colors appearance-none cursor-pointer';
 
     return (
         <section
-            className="py-40 bg-black relative overflow-hidden scroll-mt-24"
+            className="py-36 bg-theme-bg relative overflow-hidden scroll-mt-24"
             id="contact"
         >
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
                     <div>
-                        <h2 className="text-5xl md:text-8xl font-bold tracking-[-0.04em] leading-[0.9] mb-8">
-                            Start Your <br /> Journey.
+                        <h2 className="text-5xl md:text-8xl font-bold tracking-[-0.04em] leading-[0.95] mb-8 text-theme-fg">
+                            {t.contact.headingLine1} <br />{' '}
+                            {t.contact.headingLine2}
                         </h2>
-                        <p className="text-xl text-white/40 max-w-md leading-relaxed mb-12">
-                            Whether you're looking for a new high-performance
-                            vehicle or selling your current car, our team is
-                            ready to provide a seamless experience.
+                        <p className="text-xl text-theme-fg-muted max-w-md leading-relaxed mb-12">
+                            {t.contact.description}
                         </p>
 
                         <div className="flex flex-col gap-8">
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                                <div className="w-12 h-12 rounded-full bg-theme-surface border border-theme-border flex items-center justify-center text-theme-fg">
                                     <BadgeDollarSign className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-widest text-white/20">
-                                        Best Rates
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-theme-fg-subtle">
+                                        {t.contact.bestRatesLabel}
                                     </p>
-                                    <p className="text-lg font-medium text-red-500">
-                                        Guaranteed Financing
+                                    <p className="text-lg font-semibold text-theme-accent">
+                                        {t.contact.bestRatesValue}
                                     </p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                                <div className="w-12 h-12 rounded-full bg-theme-surface border border-theme-border flex items-center justify-center text-theme-fg">
                                     <Car className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-widest text-white/20">
-                                        Doorstep Delivery
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-theme-fg-subtle">
+                                        {t.contact.deliveryLabel}
                                     </p>
-                                    <p className="text-lg font-medium text-red-500">
-                                        Anywhere in SoCal
+                                    <p className="text-lg font-semibold text-theme-accent">
+                                        {t.contact.deliveryValue}
                                     </p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="bg-white/[0.02] border border-white/10 rounded-[40px] p-8 md:p-12 relative overflow-hidden">
+                    <div className="bg-theme-surface border border-theme-border rounded-[40px] p-8 md:p-12 relative overflow-hidden shadow-sm">
                         {status === 'success' ? (
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 className="flex flex-col items-center justify-center py-20 text-center space-y-4"
                             >
-                                <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center text-red-500">
+                                <div className="w-20 h-20 bg-theme-accent-soft rounded-full flex items-center justify-center text-theme-accent">
                                     <CheckCircle2 size={40} />
                                 </div>
-                                <h3 className="text-2xl font-bold">
-                                    Request Sent!
+                                <h3 className="text-2xl font-bold text-theme-fg">
+                                    {t.contact.requestSentTitle}
                                 </h3>
-                                <p className="text-white/40">
-                                    We'll get back to you within 2 hours.
+                                <p className="text-theme-fg-muted">
+                                    {t.contact.requestSentBody}
                                 </p>
                             </motion.div>
                         ) : (
                             <div className="space-y-10">
-                                <div className="flex gap-2 p-1.5 bg-white/5 rounded-[24px] border border-white/5">
+                                <div className="flex gap-2 p-1.5 bg-theme-surface-muted rounded-[24px] border border-theme-border">
                                     <button
+                                        type="button"
                                         onClick={() => setActiveTab('new_car')}
                                         className={cn(
-                                            'flex-1 flex items-center justify-center gap-3 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all',
+                                            'flex-1 flex items-center justify-center gap-3 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all cursor-pointer',
                                             activeTab === 'new_car'
-                                                ? 'bg-white text-black shadow-xl'
-                                                : 'text-white/40 hover:text-white hover:bg-white/5',
+                                                ? 'bg-theme-primary text-theme-primary-fg shadow-md'
+                                                : 'text-theme-fg-muted hover:text-theme-fg',
                                         )}
                                     >
                                         <Car size={16} />
-                                        New Car
+                                        {t.contact.tabNewCar}
                                     </button>
                                     <button
+                                        type="button"
                                         onClick={() => setActiveTab('sell_car')}
                                         className={cn(
-                                            'flex-1 flex items-center justify-center gap-3 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all',
+                                            'flex-1 flex items-center justify-center gap-3 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all cursor-pointer',
                                             activeTab === 'sell_car'
-                                                ? 'bg-white text-black shadow-xl'
-                                                : 'text-white/40 hover:text-white hover:bg-white/5',
+                                                ? 'bg-theme-primary text-theme-primary-fg shadow-md'
+                                                : 'text-theme-fg-muted hover:text-theme-fg',
                                         )}
                                     >
                                         <BadgeDollarSign size={16} />
-                                        Sell Car
+                                        {t.contact.tabSellCar}
                                     </button>
                                 </div>
 
@@ -228,7 +228,7 @@ export const ContactSection = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className={labelStyles}>
-                                                Full Name
+                                                {t.contact.fullName}
                                             </label>
                                             <input
                                                 required
@@ -241,12 +241,14 @@ export const ContactSection = () => {
                                                     })
                                                 }
                                                 className={inputStyles}
-                                                placeholder="Full Name"
+                                                placeholder={
+                                                    t.contact.fullNamePlaceholder
+                                                }
                                             />
                                         </div>
                                         <div className="space-y-2">
                                             <label className={labelStyles}>
-                                                Phone Number
+                                                {t.contact.phoneNumber}
                                             </label>
                                             <input
                                                 required
@@ -259,14 +261,16 @@ export const ContactSection = () => {
                                                     })
                                                 }
                                                 className={inputStyles}
-                                                placeholder="(123) 456-7890"
+                                                placeholder={
+                                                    t.contact.phonePlaceholder
+                                                }
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-2">
                                         <label className={labelStyles}>
-                                            Email Address
+                                            {t.contact.emailAddress}
                                         </label>
                                         <input
                                             required
@@ -279,7 +283,9 @@ export const ContactSection = () => {
                                                 })
                                             }
                                             className={inputStyles}
-                                            placeholder="email@email.com"
+                                            placeholder={
+                                                t.contact.emailPlaceholder
+                                            }
                                         />
                                     </div>
 
@@ -294,7 +300,7 @@ export const ContactSection = () => {
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Make
+                                                        {t.contact.make}
                                                     </label>
                                                     <input
                                                         required
@@ -307,14 +313,17 @@ export const ContactSection = () => {
                                                             })
                                                         }
                                                         className={inputStyles}
-                                                        placeholder="e.g. Porsche"
+                                                        placeholder={
+                                                            t.contact
+                                                                .makePlaceholder
+                                                        }
                                                     />
                                                 </div>
                                                 <div className="space-y-2">
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Model
+                                                        {t.contact.model}
                                                     </label>
                                                     <input
                                                         required
@@ -327,13 +336,16 @@ export const ContactSection = () => {
                                                             })
                                                         }
                                                         className={inputStyles}
-                                                        placeholder="e.g. 911 GT3"
+                                                        placeholder={
+                                                            t.contact
+                                                                .modelPlaceholder
+                                                        }
                                                     />
                                                 </div>
                                             </div>
                                             <div className="space-y-2">
                                                 <label className={labelStyles}>
-                                                    Purchase Type
+                                                    {t.contact.purchaseType}
                                                 </label>
                                                 <select
                                                     value={
@@ -349,13 +361,25 @@ export const ContactSection = () => {
                                                     className={selectStyles}
                                                 >
                                                     <option value="lease">
-                                                        Lease
+                                                        {
+                                                            t.contact
+                                                                .purchaseTypes
+                                                                .lease
+                                                        }
                                                     </option>
                                                     <option value="finance">
-                                                        Finance
+                                                        {
+                                                            t.contact
+                                                                .purchaseTypes
+                                                                .finance
+                                                        }
                                                     </option>
                                                     <option value="cash">
-                                                        Cash Purchase
+                                                        {
+                                                            t.contact
+                                                                .purchaseTypes
+                                                                .cash
+                                                        }
                                                     </option>
                                                 </select>
                                             </div>
@@ -373,7 +397,7 @@ export const ContactSection = () => {
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        VIN (17 Digits)
+                                                        {t.contact.vin}
                                                     </label>
                                                     <input
                                                         required
@@ -386,14 +410,17 @@ export const ContactSection = () => {
                                                             })
                                                         }
                                                         className={inputStyles}
-                                                        placeholder="Vehicle VIN"
+                                                        placeholder={
+                                                            t.contact
+                                                                .vinPlaceholder
+                                                        }
                                                     />
                                                 </div>
                                                 <div className="space-y-2">
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Mileage
+                                                        {t.contact.mileage}
                                                     </label>
                                                     <input
                                                         required
@@ -408,14 +435,17 @@ export const ContactSection = () => {
                                                             })
                                                         }
                                                         className={inputStyles}
-                                                        placeholder="Current Miles"
+                                                        placeholder={
+                                                            t.contact
+                                                                .mileagePlaceholder
+                                                        }
                                                     />
                                                 </div>
                                             </div>
 
                                             <div className="space-y-4">
                                                 <label className={labelStyles}>
-                                                    Exterior Color
+                                                    {t.contact.exteriorColor}
                                                 </label>
                                                 <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
                                                     {COLORS.map((color) => (
@@ -449,10 +479,10 @@ export const ContactSection = () => {
                                                             />
                                                             <div
                                                                 className={cn(
-                                                                    'w-10 h-10 rounded-full border-2 border-white/5 transition-all peer-checked:border-red-500 peer-checked:scale-110',
+                                                                    'w-10 h-10 rounded-full border-2 border-theme-border transition-all peer-checked:border-theme-accent peer-checked:scale-110 shadow-xs',
                                                                     color.name ===
                                                                         'Other'
-                                                                        ? 'bg-gradient-to-tr from-white/20 via-white/40 to-white/20'
+                                                                        ? 'bg-gradient-to-tr from-zinc-200 via-zinc-400 to-zinc-200'
                                                                         : '',
                                                                 )}
                                                                 style={{
@@ -460,8 +490,14 @@ export const ContactSection = () => {
                                                                         color.hex,
                                                                 }}
                                                             />
-                                                            <span className="text-[9px] font-bold uppercase tracking-wider text-white/30 group-hover:text-white transition-colors text-center">
-                                                                {color.name}
+                                                            <span className="text-[9px] font-bold uppercase tracking-wider text-theme-fg-subtle group-hover:text-theme-fg transition-colors text-center">
+                                                                {
+                                                                    t.contact
+                                                                        .colors[
+                                                                        color
+                                                                            .name
+                                                                    ]
+                                                                }
                                                             </span>
                                                         </label>
                                                     ))}
@@ -473,7 +509,10 @@ export const ContactSection = () => {
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Accident History
+                                                        {
+                                                            t.contact
+                                                                .accidentHistory
+                                                        }
                                                     </label>
                                                     <select
                                                         value={
@@ -490,13 +529,28 @@ export const ContactSection = () => {
                                                         className={selectStyles}
                                                     >
                                                         <option value="No Accidents">
-                                                            No Accidents
+                                                            {
+                                                                t.contact
+                                                                    .accidentOptions[
+                                                                    'No Accidents'
+                                                                ]
+                                                            }
                                                         </option>
                                                         <option value="1 Incident">
-                                                            1 Incident
+                                                            {
+                                                                t.contact
+                                                                    .accidentOptions[
+                                                                    '1 Incident'
+                                                                ]
+                                                            }
                                                         </option>
                                                         <option value="2+ Incidents">
-                                                            2+ Incidents
+                                                            {
+                                                                t.contact
+                                                                    .accidentOptions[
+                                                                    '2+ Incidents'
+                                                                ]
+                                                            }
                                                         </option>
                                                     </select>
                                                 </div>
@@ -504,7 +558,10 @@ export const ContactSection = () => {
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Financial Status
+                                                        {
+                                                            t.contact
+                                                                .financialStatus
+                                                        }
                                                     </label>
                                                     <select
                                                         value={
@@ -521,13 +578,28 @@ export const ContactSection = () => {
                                                         className={selectStyles}
                                                     >
                                                         <option value="Finance / Loan">
-                                                            Finance / Loan
+                                                            {
+                                                                t.contact
+                                                                    .financialOptions[
+                                                                    'Finance / Loan'
+                                                                ]
+                                                            }
                                                         </option>
                                                         <option value="Active Lease">
-                                                            Active Lease
+                                                            {
+                                                                t.contact
+                                                                    .financialOptions[
+                                                                    'Active Lease'
+                                                                ]
+                                                            }
                                                         </option>
                                                         <option value="Paid In Full">
-                                                            Paid In Full
+                                                            {
+                                                                t.contact
+                                                                    .financialOptions[
+                                                                    'Paid In Full'
+                                                                ]
+                                                            }
                                                         </option>
                                                     </select>
                                                 </div>
@@ -537,7 +609,7 @@ export const ContactSection = () => {
 
                                     <div className="space-y-2">
                                         <label className={labelStyles}>
-                                            Message / Notes
+                                            {t.contact.messageNotes}
                                         </label>
                                         <textarea
                                             rows={3}
@@ -552,27 +624,26 @@ export const ContactSection = () => {
                                                 inputStyles,
                                                 'resize-none',
                                             )}
-                                            placeholder="Any additional details..."
+                                            placeholder={
+                                                t.contact.messagePlaceholder
+                                            }
                                         />
                                     </div>
 
-                                    <div className="p-6 rounded-2xl bg-white/5 border border-white/5 flex gap-4 items-start">
+                                    <div className="p-6 rounded-2xl bg-theme-bg border border-theme-border flex gap-4 items-start">
                                         <Info
                                             size={20}
-                                            className="text-red-500 shrink-0"
+                                            className="text-theme-accent shrink-0"
                                         />
-                                        <p className="text-[10px] text-white/40 leading-relaxed uppercase font-bold tracking-wider">
-                                            By submitting, you agree to our
-                                            privacy policy and consent to
-                                            receive communications regarding
-                                            your request.
+                                        <p className="text-[10px] text-theme-fg-muted leading-relaxed uppercase font-bold tracking-wider">
+                                            {t.contact.consentSection}
                                         </p>
                                     </div>
 
                                     <button
                                         type="submit"
                                         disabled={status === 'loading'}
-                                        className="w-full bg-red-600 hover:bg-red-500 text-white py-5 rounded-[20px] font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 transition-all disabled:opacity-50 shadow-[0_10px_30px_rgba(220,38,38,0.3)] mt-8"
+                                        className="w-full bg-theme-accent hover:bg-theme-accent-hover text-theme-accent-fg py-5 rounded-[20px] font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 transition-all disabled:opacity-50 shadow-lg mt-8 cursor-pointer"
                                     >
                                         {status === 'loading' ? (
                                             <>
@@ -580,15 +651,20 @@ export const ContactSection = () => {
                                                     size={18}
                                                     className="animate-spin"
                                                 />
-                                                Processing
+                                                {t.contact.processing}
                                             </>
                                         ) : (
                                             <>
-                                                Send Request
+                                                {t.contact.sendRequest}
                                                 <Send size={16} />
                                             </>
                                         )}
                                     </button>
+                                    {status === 'error' && (
+                                        <p className="text-center text-xs text-theme-danger font-bold uppercase tracking-widest">
+                                            {t.contact.errorMessage}
+                                        </p>
+                                    )}
                                 </form>
                             </div>
                         )}
@@ -597,7 +673,7 @@ export const ContactSection = () => {
             </div>
 
             {/* Decorative background element */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-600/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-theme-accent-soft rounded-full blur-[120px] -z-10" />
         </section>
     );
 };

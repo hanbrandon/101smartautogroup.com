@@ -16,6 +16,7 @@ import {
     MapPin,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/components/providers/i18n-provider';
 
 interface ContactDrawerProps {
     isOpen: boolean;
@@ -35,9 +36,10 @@ const COLORS = [
     { name: 'Green', hex: '#008000' },
     { name: 'Orange', hex: '#FFA500' },
     { name: 'Other', hex: 'transparent' },
-];
+] as const;
 
 export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
+    const { t } = useI18n();
     const [activeTab, setActiveTab] = useState<'new_car' | 'sell_car'>(
         'new_car',
     );
@@ -50,11 +52,9 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
         email: '',
         phone: '',
         message: '',
-        // New Car Fields
         make: '',
         model: '',
         purchaseType: 'lease',
-        // Sell Car Fields
         vin: '',
         mileage: '',
         exteriorColor: '',
@@ -124,11 +124,11 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
     };
 
     const inputStyles =
-        'w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-red-500 outline-none transition-colors placeholder:text-white/20';
+        'w-full bg-theme-surface border border-theme-border rounded-2xl px-6 py-4 text-sm text-theme-fg focus:border-theme-accent outline-none transition-colors placeholder:text-theme-fg-subtle/60';
     const labelStyles =
-        'text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2 block pl-1';
+        'text-[10px] font-bold uppercase tracking-widest text-theme-fg-muted mb-2 block pl-1';
     const selectStyles =
-        'w-full bg-[#0D0D0D] border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-red-500 outline-none transition-colors appearance-none cursor-pointer';
+        'w-full bg-theme-surface border border-theme-border rounded-2xl px-6 py-4 text-sm text-theme-fg focus:border-theme-accent outline-none transition-colors appearance-none cursor-pointer';
 
     return (
         <AnimatePresence>
@@ -139,7 +139,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[300]"
+                        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[300]"
                     />
                     <motion.div
                         initial={{ x: '100%' }}
@@ -150,15 +150,15 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                             damping: 25,
                             stiffness: 200,
                         }}
-                        className="fixed right-0 top-0 bottom-0 w-full max-w-xl bg-[#0A0A0A] border-l border-white/10 z-[301] shadow-2xl flex flex-col"
+                        className="fixed right-0 top-0 bottom-0 w-full max-w-xl bg-theme-surface-elevated border-l border-theme-border z-[301] shadow-2xl flex flex-col text-theme-fg"
                     >
-                        <div className="p-8 border-b border-white/5 flex justify-between items-center">
-                            <h2 className="text-2xl font-bold tracking-tighter italic">
-                                Get in touch
+                        <div className="p-8 border-b border-theme-border flex justify-between items-center">
+                            <h2 className="text-2xl font-bold tracking-tighter italic text-theme-fg">
+                                {t.contact.drawerTitle}
                             </h2>
                             <button
                                 onClick={onClose}
-                                className="p-2 hover:bg-white/5 rounded-full transition-colors"
+                                className="p-2 hover:bg-theme-surface-muted rounded-full transition-colors cursor-pointer"
                             >
                                 <X size={24} />
                             </button>
@@ -167,46 +167,48 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                         <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
                             {status === 'success' ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                                    <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center text-red-500">
+                                    <div className="w-20 h-20 bg-theme-accent-soft rounded-full flex items-center justify-center text-theme-accent">
                                         <CheckCircle2 size={40} />
                                     </div>
-                                    <h3 className="text-2xl font-bold">
-                                        Request Sent!
+                                    <h3 className="text-2xl font-bold text-theme-fg">
+                                        {t.contact.requestSentTitle}
                                     </h3>
-                                    <p className="text-white/40">
-                                        We'll get back to you within 2 hours.
+                                    <p className="text-theme-fg-muted">
+                                        {t.contact.requestSentBody}
                                     </p>
                                 </div>
                             ) : (
                                 <div className="space-y-8">
-                                    <div className="flex gap-2 p-1.5 bg-white/5 rounded-[24px] border border-white/5">
+                                    <div className="flex gap-2 p-1.5 bg-theme-surface-muted rounded-[24px] border border-theme-border">
                                         <button
+                                            type="button"
                                             onClick={() =>
                                                 setActiveTab('new_car')
                                             }
                                             className={cn(
-                                                'flex-1 flex flex-col items-center justify-center gap-2 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all border border-transparent',
+                                                'flex-1 flex flex-col items-center justify-center gap-2 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all border border-transparent cursor-pointer',
                                                 activeTab === 'new_car'
-                                                    ? 'bg-white text-black shadow-xl'
-                                                    : 'text-white/40 hover:text-white hover:bg-white/5',
+                                                    ? 'bg-theme-primary text-theme-primary-fg shadow-md'
+                                                    : 'text-theme-fg-muted hover:text-theme-fg',
                                             )}
                                         >
                                             <Car size={18} />
-                                            New Car
+                                            {t.contact.tabNewCar}
                                         </button>
                                         <button
+                                            type="button"
                                             onClick={() =>
                                                 setActiveTab('sell_car')
                                             }
                                             className={cn(
-                                                'flex-1 flex flex-col items-center justify-center gap-2 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all border border-transparent',
+                                                'flex-1 flex flex-col items-center justify-center gap-2 py-4 rounded-[20px] text-[10px] font-bold uppercase tracking-widest transition-all border border-transparent cursor-pointer',
                                                 activeTab === 'sell_car'
-                                                    ? 'bg-white text-black shadow-xl'
-                                                    : 'text-white/40 hover:text-white hover:bg-white/5',
+                                                    ? 'bg-theme-primary text-theme-primary-fg shadow-md'
+                                                    : 'text-theme-fg-muted hover:text-theme-fg',
                                             )}
                                         >
                                             <BadgeDollarSign size={18} />
-                                            Sell Car
+                                            {t.contact.tabSellCar}
                                         </button>
                                     </div>
 
@@ -217,7 +219,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
                                                 <label className={labelStyles}>
-                                                    Full Name
+                                                    {t.contact.fullName}
                                                 </label>
                                                 <input
                                                     required
@@ -231,12 +233,15 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                         })
                                                     }
                                                     className={inputStyles}
-                                                    placeholder="Full Name"
+                                                    placeholder={
+                                                        t.contact
+                                                            .fullNamePlaceholder
+                                                    }
                                                 />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className={labelStyles}>
-                                                    Phone Number
+                                                    {t.contact.phoneNumber}
                                                 </label>
                                                 <input
                                                     required
@@ -250,14 +255,17 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                         })
                                                     }
                                                     className={inputStyles}
-                                                    placeholder="(123) 456-7890"
+                                                    placeholder={
+                                                        t.contact
+                                                            .phonePlaceholder
+                                                    }
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
                                             <label className={labelStyles}>
-                                                Email Address
+                                                {t.contact.emailAddress}
                                             </label>
                                             <input
                                                 required
@@ -270,11 +278,12 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                     })
                                                 }
                                                 className={inputStyles}
-                                                placeholder="email@email.com"
+                                                placeholder={
+                                                    t.contact.emailPlaceholder
+                                                }
                                             />
                                         </div>
 
-                                        {/* New Car Specific Fields */}
                                         {activeTab === 'new_car' && (
                                             <motion.div
                                                 initial={{ opacity: 0, y: 10 }}
@@ -288,7 +297,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 labelStyles
                                                             }
                                                         >
-                                                            Make
+                                                            {t.contact.make}
                                                         </label>
                                                         <input
                                                             required
@@ -306,7 +315,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                             className={
                                                                 inputStyles
                                                             }
-                                                            placeholder="e.g. Porsche"
+                                                            placeholder={
+                                                                t.contact
+                                                                    .makePlaceholder
+                                                            }
                                                         />
                                                     </div>
                                                     <div className="space-y-2">
@@ -315,7 +327,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 labelStyles
                                                             }
                                                         >
-                                                            Model
+                                                            {t.contact.model}
                                                         </label>
                                                         <input
                                                             required
@@ -333,7 +345,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                             className={
                                                                 inputStyles
                                                             }
-                                                            placeholder="e.g. 911 GT3"
+                                                            placeholder={
+                                                                t.contact
+                                                                    .modelPlaceholder
+                                                            }
                                                         />
                                                     </div>
                                                 </div>
@@ -341,7 +356,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Purchase Type
+                                                        {t.contact.purchaseType}
                                                     </label>
                                                     <select
                                                         value={
@@ -358,20 +373,31 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                         className={selectStyles}
                                                     >
                                                         <option value="lease">
-                                                            Lease
+                                                            {
+                                                                t.contact
+                                                                    .purchaseTypes
+                                                                    .lease
+                                                            }
                                                         </option>
                                                         <option value="finance">
-                                                            Finance
+                                                            {
+                                                                t.contact
+                                                                    .purchaseTypes
+                                                                    .finance
+                                                            }
                                                         </option>
                                                         <option value="cash">
-                                                            Cash Purchase
+                                                            {
+                                                                t.contact
+                                                                    .purchaseTypes
+                                                                    .cash
+                                                            }
                                                         </option>
                                                     </select>
                                                 </div>
                                             </motion.div>
                                         )}
 
-                                        {/* Sell Car Specific Fields */}
                                         {activeTab === 'sell_car' && (
                                             <motion.div
                                                 initial={{ opacity: 0, y: 10 }}
@@ -385,7 +411,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 labelStyles
                                                             }
                                                         >
-                                                            VIN (17 Digits)
+                                                            {t.contact.vin}
                                                         </label>
                                                         <input
                                                             required
@@ -401,7 +427,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                             className={
                                                                 inputStyles
                                                             }
-                                                            placeholder="Vehicle Identification Number"
+                                                            placeholder={
+                                                                t.contact
+                                                                    .vinPlaceholderLong
+                                                            }
                                                         />
                                                     </div>
                                                     <div className="space-y-2">
@@ -410,7 +439,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 labelStyles
                                                             }
                                                         >
-                                                            Mileage
+                                                            {t.contact.mileage}
                                                         </label>
                                                         <input
                                                             required
@@ -429,7 +458,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                             className={
                                                                 inputStyles
                                                             }
-                                                            placeholder="Current Miles"
+                                                            placeholder={
+                                                                t.contact
+                                                                    .mileagePlaceholder
+                                                            }
                                                         />
                                                     </div>
                                                 </div>
@@ -438,7 +470,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                     <label
                                                         className={labelStyles}
                                                     >
-                                                        Exterior Color
+                                                        {
+                                                            t.contact
+                                                                .exteriorColor
+                                                        }
                                                     </label>
                                                     <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
                                                         {COLORS.map((color) => (
@@ -474,10 +509,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 />
                                                                 <div
                                                                     className={cn(
-                                                                        'w-10 h-10 rounded-full border-2 border-white/5 transition-all peer-checked:border-red-500 peer-checked:scale-110',
+                                                                        'w-10 h-10 rounded-full border-2 border-theme-border transition-all peer-checked:border-theme-accent peer-checked:scale-110 shadow-xs',
                                                                         color.name ===
                                                                             'Other'
-                                                                            ? 'bg-gradient-to-tr from-white/20 via-white/40 to-white/20'
+                                                                            ? 'bg-gradient-to-tr from-zinc-200 via-zinc-400 to-zinc-200'
                                                                             : '',
                                                                     )}
                                                                     style={{
@@ -485,8 +520,15 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                             color.hex,
                                                                     }}
                                                                 />
-                                                                <span className="text-[9px] font-bold uppercase tracking-wider text-white/30 group-hover:text-white transition-colors text-center">
-                                                                    {color.name}
+                                                                <span className="text-[9px] font-bold uppercase tracking-wider text-theme-fg-subtle group-hover:text-theme-fg transition-colors text-center">
+                                                                    {
+                                                                        t
+                                                                            .contact
+                                                                            .colors[
+                                                                            color
+                                                                                .name
+                                                                        ]
+                                                                    }
                                                                 </span>
                                                             </label>
                                                         ))}
@@ -500,7 +542,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 labelStyles
                                                             }
                                                         >
-                                                            Accident History
+                                                            {
+                                                                t.contact
+                                                                    .accidentHistory
+                                                            }
                                                         </label>
                                                         <select
                                                             value={
@@ -519,13 +564,28 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                             }
                                                         >
                                                             <option value="No Accidents">
-                                                                No Accidents
+                                                                {
+                                                                    t.contact
+                                                                        .accidentOptions[
+                                                                        'No Accidents'
+                                                                    ]
+                                                                }
                                                             </option>
                                                             <option value="1 Incident">
-                                                                1 Incident
+                                                                {
+                                                                    t.contact
+                                                                        .accidentOptions[
+                                                                        '1 Incident'
+                                                                    ]
+                                                                }
                                                             </option>
                                                             <option value="2+ Incidents">
-                                                                2+ Incidents
+                                                                {
+                                                                    t.contact
+                                                                        .accidentOptions[
+                                                                        '2+ Incidents'
+                                                                    ]
+                                                                }
                                                             </option>
                                                         </select>
                                                     </div>
@@ -535,7 +595,10 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                                 labelStyles
                                                             }
                                                         >
-                                                            Financial Status
+                                                            {
+                                                                t.contact
+                                                                    .financialStatus
+                                                            }
                                                         </label>
                                                         <select
                                                             value={
@@ -554,13 +617,28 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                             }
                                                         >
                                                             <option value="Finance / Loan">
-                                                                Finance / Loan
+                                                                {
+                                                                    t.contact
+                                                                        .financialOptions[
+                                                                        'Finance / Loan'
+                                                                    ]
+                                                                }
                                                             </option>
                                                             <option value="Active Lease">
-                                                                Active Lease
+                                                                {
+                                                                    t.contact
+                                                                        .financialOptions[
+                                                                        'Active Lease'
+                                                                    ]
+                                                                }
                                                             </option>
                                                             <option value="Paid In Full">
-                                                                Paid In Full
+                                                                {
+                                                                    t.contact
+                                                                        .financialOptions[
+                                                                        'Paid In Full'
+                                                                    ]
+                                                                }
                                                             </option>
                                                         </select>
                                                     </div>
@@ -570,7 +648,7 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
 
                                         <div className="space-y-2">
                                             <label className={labelStyles}>
-                                                Message / Notes
+                                                {t.contact.messageNotes}
                                             </label>
                                             <textarea
                                                 rows={3}
@@ -585,27 +663,26 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                                     inputStyles,
                                                     'resize-none',
                                                 )}
-                                                placeholder="Any additional details..."
+                                                placeholder={
+                                                    t.contact.messagePlaceholder
+                                                }
                                             />
                                         </div>
 
-                                        <div className="p-6 rounded-2xl bg-white/5 border border-white/5 flex gap-4 items-start">
+                                        <div className="p-6 rounded-2xl bg-theme-surface border border-theme-border flex gap-4 items-start">
                                             <Info
                                                 size={20}
-                                                className="text-red-500 shrink-0"
+                                                className="text-theme-accent shrink-0"
                                             />
-                                            <p className="text-[10px] text-white/40 leading-relaxed uppercase font-bold tracking-wider">
-                                                By submitting, you agree to our
-                                                privacy policy and consent to
-                                                receive communications regarding
-                                                your inquiry.
+                                            <p className="text-[10px] text-theme-fg-muted leading-relaxed uppercase font-bold tracking-wider">
+                                                {t.contact.consentDrawer}
                                             </p>
                                         </div>
 
                                         <button
                                             type="submit"
                                             disabled={status === 'loading'}
-                                            className="w-full bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white py-6 rounded-[24px] font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-3 transition-all shadow-[0_10px_30px_rgba(255,122,0,0.2)]"
+                                            className="w-full bg-theme-accent hover:bg-theme-accent-hover disabled:opacity-50 text-theme-accent-fg py-6 rounded-[24px] font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-3 transition-all shadow-lg cursor-pointer"
                                         >
                                             {status === 'loading' ? (
                                                 <Loader2
@@ -615,57 +692,56 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                             ) : (
                                                 <>
                                                     <Send size={18} />
-                                                    Submit Request
+                                                    {t.contact.submitRequest}
                                                 </>
                                             )}
                                         </button>
                                         {status === 'error' && (
-                                            <p className="text-center text-xs text-red-500 font-bold uppercase tracking-widest">
-                                                Something went wrong. Please try
-                                                again.
+                                            <p className="text-center text-xs text-theme-danger font-bold uppercase tracking-widest">
+                                                {t.contact.errorMessage}
                                             </p>
                                         )}
                                     </form>
 
-                                    <div className="pt-12 mt-12 border-t border-white/5 flex flex-col gap-10">
+                                    <div className="pt-12 mt-12 border-t border-theme-border flex flex-col gap-10">
                                         {/* Mobile: 4 Minimal Icons in a Row */}
                                         <div className="flex md:hidden items-center justify-center gap-4">
                                             <a
                                                 href={`tel:${process.env.NEXT_PUBLIC_PHONE?.replace(/\s/g, '')}`}
-                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-red-500 hover:border-red-500 transition-all group"
+                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-theme-surface border border-theme-border hover:bg-theme-accent hover:border-theme-accent hover:text-theme-accent-fg transition-all group"
                                             >
                                                 <Phone
                                                     size={16}
-                                                    className="text-white group-hover:scale-110 transition-transform"
+                                                    className="group-hover:scale-110 transition-transform"
                                                 />
                                             </a>
                                             <a
                                                 href={`sms:${process.env.NEXT_PUBLIC_PHONE?.replace(/\s/g, '')}`}
-                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white hover:text-black transition-all group"
+                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-theme-surface border border-theme-border hover:bg-theme-primary hover:text-theme-primary-fg transition-all group"
                                             >
                                                 <MessageSquare
                                                     size={16}
-                                                    className="text-white group-hover:text-black group-hover:scale-110 transition-transform"
+                                                    className="group-hover:scale-110 transition-transform"
                                                 />
                                             </a>
                                             <a
                                                 href={`mailto:${process.env.NEXT_PUBLIC_EMAIL}`}
-                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white hover:text-black transition-all group"
+                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-theme-surface border border-theme-border hover:bg-theme-primary hover:text-theme-primary-fg transition-all group"
                                             >
                                                 <Mail
                                                     size={16}
-                                                    className="text-white group-hover:text-black group-hover:scale-110 transition-transform"
+                                                    className="group-hover:scale-110 transition-transform"
                                                 />
                                             </a>
                                             <a
                                                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(process.env.NEXT_PUBLIC_OFFICE_ADDRESS || '')}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white hover:text-black transition-all group"
+                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-theme-surface border border-theme-border hover:bg-theme-primary hover:text-theme-primary-fg transition-all group"
                                             >
                                                 <MapPin
                                                     size={16}
-                                                    className="text-white group-hover:text-black group-hover:scale-110 transition-transform"
+                                                    className="group-hover:scale-110 transition-transform"
                                                 />
                                             </a>
                                         </div>
@@ -673,13 +749,13 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                         {/* Desktop/Tablet: Text Layout */}
                                         <div className="hidden md:grid grid-cols-2 gap-x-8 gap-y-10">
                                             <div className="space-y-4">
-                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20">
-                                                    Phone
+                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-theme-fg-subtle">
+                                                    {t.contact.phoneLabel}
                                                 </span>
                                                 <div className="flex flex-col gap-3">
                                                     <a
                                                         href={`tel:${process.env.NEXT_PUBLIC_PHONE?.replace(/\s/g, '')}`}
-                                                        className="text-[16px] font-bold hover:text-red-500 transition-colors block"
+                                                        className="text-[16px] font-bold text-theme-fg hover:text-theme-accent transition-colors block"
                                                     >
                                                         {
                                                             process.env
@@ -690,12 +766,12 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                             </div>
 
                                             <div className="space-y-4">
-                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20">
-                                                    Email
+                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-theme-fg-subtle">
+                                                    {t.contact.emailLabel}
                                                 </span>
                                                 <a
                                                     href={`mailto:${process.env.NEXT_PUBLIC_EMAIL}`}
-                                                    className="text-[16px] font-bold hover:text-red-500 transition-colors block truncate"
+                                                    className="text-[16px] font-bold text-theme-fg hover:text-theme-accent transition-colors block truncate"
                                                 >
                                                     {
                                                         process.env
@@ -705,15 +781,18 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                             </div>
 
                                             <div className="col-span-2 space-y-4">
-                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20">
-                                                    Office Address
+                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-theme-fg-subtle">
+                                                    {
+                                                        t.contact
+                                                            .officeAddressLabel
+                                                    }
                                                 </span>
                                                 <div className="space-y-3">
                                                     <a
                                                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(process.env.NEXT_PUBLIC_OFFICE_ADDRESS || '')}`}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-[16px] font-bold text-white/60 leading-tight"
+                                                        className="text-[16px] font-bold text-theme-fg-muted hover:text-theme-accent transition-colors leading-tight"
                                                     >
                                                         {
                                                             process.env
@@ -724,8 +803,8 @@ export const ContactDrawer = ({ isOpen, onClose }: ContactDrawerProps) => {
                                             </div>
                                         </div>
 
-                                        <p className="text-[9px] text-white/10 font-bold uppercase tracking-[0.4em] text-center pt-8 border-t border-white/5">
-                                            <span className="text-red-600">
+                                        <p className="text-[9px] text-theme-fg-subtle font-bold uppercase tracking-[0.4em] text-center pt-8 border-t border-theme-border">
+                                            <span className="text-theme-accent">
                                                 101 Auto Group
                                             </span>{' '}
                                             &bull;{' '}

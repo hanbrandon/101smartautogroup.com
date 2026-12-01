@@ -4,8 +4,10 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ZoomIn } from 'lucide-react';
 import { getGalleryImages, GalleryImage, DEFAULT_GALLERY_IMAGES } from '@/lib/sanity/queries';
+import { useI18n } from '@/components/providers/i18n-provider';
 
 export const FeaturedCard = () => {
+  const { t } = useI18n();
   const [images, setImages] = useState<GalleryImage[]>(DEFAULT_GALLERY_IMAGES);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -17,21 +19,22 @@ export const FeaturedCard = () => {
     });
   }, []);
 
-  // Dynamic grid columns based on image count
   const gridCols = images.length === 1
     ? 'grid-cols-1'
     : images.length === 2
       ? 'grid-cols-1 md:grid-cols-2'
-      : images.length === 3
-        ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-        : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+      : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
 
   return (
     <section className="py-20 scroll-mt-24" id="gallery">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12">
-          <h2 className="text-[10px] uppercase font-black tracking-[0.4em] text-red-500 mb-4 block">Deals of the Month</h2>
-          <h3 className="text-4xl md:text-5xl font-bold tracking-tighter">Exclusive Featured Vehicles</h3>
+          <h2 className="text-[10px] uppercase font-black tracking-[0.4em] text-theme-accent mb-4 block">
+            {t.featured.eyebrow}
+          </h2>
+          <h3 className="text-4xl md:text-5xl font-bold tracking-tighter text-theme-fg">
+            {t.featured.heading}
+          </h3>
         </div>
 
         <div className={`grid ${gridCols} gap-8`}>
@@ -43,7 +46,7 @@ export const FeaturedCard = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onClick={() => setSelectedImage(img.image)}
-              className="relative aspect-video rounded-[32px] overflow-hidden group cursor-pointer bg-white/5"
+              className="relative aspect-video rounded-[32px] overflow-hidden group cursor-pointer bg-theme-surface border border-theme-border shadow-sm"
             >
               <img
                 src={img.image}
@@ -52,7 +55,7 @@ export const FeaturedCard = () => {
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white transform scale-90 group-hover:scale-100 transition-transform duration-500">
+                <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transform scale-90 group-hover:scale-100 transition-transform duration-500">
                   <ZoomIn size={32} />
                 </div>
               </div>
@@ -75,7 +78,7 @@ export const FeaturedCard = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
+            className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -86,12 +89,12 @@ export const FeaturedCard = () => {
             >
               <img
                 src={selectedImage}
-                alt="Enlarged featured vehicle from 101 Auto Group"
+                alt={t.featured.enlargedAlt}
                 className="w-full h-full object-contain"
               />
               <button
                 onClick={() => setSelectedImage(null)}
-                className="absolute top-6 right-6 w-12 h-12 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                className="absolute top-6 right-6 w-12 h-12 rounded-full bg-theme-primary/80 text-theme-primary-fg flex items-center justify-center hover:bg-theme-accent hover:text-theme-accent-fg transition-all cursor-pointer"
               >
                 <X size={24} />
               </button>
@@ -102,4 +105,3 @@ export const FeaturedCard = () => {
     </section>
   );
 };
-

@@ -19,9 +19,6 @@ export const metadata: Metadata = {
     template: "%s | 101 Auto Group",
   },
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -98,7 +95,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={jsonLdScript(websiteSchema)}
         />
       </head>
-      <body className="antialiased selection:bg-white selection:text-black">
+      <body className="antialiased bg-theme-bg text-theme-fg selection:bg-theme-accent selection:text-theme-accent-fg">
         {children}
       </body>
     </html>
