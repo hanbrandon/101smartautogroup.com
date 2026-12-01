@@ -1,15 +1,18 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Sparkles, Mail, Phone } from 'lucide-react';
 import { useI18n } from '@/components/providers/i18n-provider';
-
-const KAKAO_OPEN_CHAT_URL = 'https://open.kakao.com/o/sS88GuZi';
+import {
+    KakaoQrModal,
+    KAKAO_OPEN_CHAT_URL,
+} from '@/components/ui/kakao-qr-modal';
 
 export const Hero = () => {
     const { t } = useI18n();
     const heroRef = useRef<HTMLElement>(null);
+    const [isKakaoQrOpen, setIsKakaoQrOpen] = useState(false);
 
     const phone = process.env.NEXT_PUBLIC_PHONE;
     const phoneHref = phone?.replace(/[^\d+]/g, '');
@@ -66,8 +69,14 @@ export const Hero = () => {
                             }}
                             className="text-theme-accent inline-block"
                         >
-                            {t.hero.titleLine1} <br className="sm:hidden" />
-                            {t.hero.titleLine1Break}
+                            {t.hero.titleLine1}
+                            {t.hero.titleLine1Break && (
+                                <>
+                                    {' '}
+                                    <br className="sm:hidden" />
+                                    {t.hero.titleLine1Break}
+                                </>
+                            )}
                         </motion.span>
                         <br />
                         <motion.span
@@ -143,11 +152,20 @@ export const Hero = () => {
                             <ArrowUpRight className="w-4 h-4 shrink-0 text-theme-fg-subtle group-hover:text-theme-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </a>
 
-                        {/* 4. KakaoTalk */}
+                        {/* 4. KakaoTalk (Desktop: QR Modal / Mobile: Direct Open Chat) */}
                         <a
                             href={KAKAO_OPEN_CHAT_URL}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(e) => {
+                                if (
+                                    typeof window !== 'undefined' &&
+                                    window.innerWidth >= 768
+                                ) {
+                                    e.preventDefault();
+                                    setIsKakaoQrOpen(true);
+                                }
+                            }}
                             className="w-full h-[56px] px-5 inline-flex items-center justify-between gap-3 bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] rounded-[18px] font-bold text-[15px] tracking-[-0.02em] active:scale-[0.98] transition-all shadow-sm cursor-pointer group"
                         >
                             <span className="inline-flex items-center gap-2.5 min-w-0">
@@ -161,6 +179,11 @@ export const Hero = () => {
                     </div>
                 </motion.div>
             </div>
+
+            <KakaoQrModal
+                isOpen={isKakaoQrOpen}
+                onClose={() => setIsKakaoQrOpen(false)}
+            />
 
             {/* Scroll Button - Center Bottom */}
             <div className="relative z-30 w-full flex justify-center items-center pt-10 pb-2">

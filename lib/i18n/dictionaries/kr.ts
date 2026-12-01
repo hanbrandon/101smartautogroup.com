@@ -35,8 +35,8 @@ export const kr: Dictionary = {
   },
   hero: {
     badgeRole: "LA & OC | 자동차 딜러 & 오토 리스",
-    titleLine1: "로스앤젤레스 &",
-    titleLine1Break: "오렌지 카운티",
+    titleLine1: "LA & OC",
+    titleLine1Break: "",
     titleLine2: "프리미엄 자동차",
     titleLine2Break: "리스 · 구매 전문",
     subtitle: "럭셔리 차량 소싱, 최적의 리스·융자, 트레이드 인 및 자택 딜리버리까지 원스톱 지원.",
@@ -61,8 +61,8 @@ export const kr: Dictionary = {
       "일반 딜러십에서 시간을 낭비하실 필요가 없습니다. 폭넓은 딜러 네트워크를 통해 유리한 금융 조건을 확보하고, 자택이나 직장으로 직접 차량을 인도해 드리는 도어 투 도어 딜리버리를 제공합니다.",
   },
   featured: {
-    eyebrow: "이달의 스페셜 딜",
-    heading: "엄선된 추천 차량",
+    eyebrow: "한정 특가 프로모션",
+    heading: "이달의 스페셜 딜",
     enlargedAlt: "101 Auto Group 추천 차량 확대 이미지",
   },
   instagram: {
@@ -307,9 +307,14 @@ export const kr: Dictionary = {
     phoneLabel: "전화번호",
     emailLabel: "이메일",
     officeAddressLabel: "오피스 주소",
+    kakaoQrBadge: "실시간 카톡 상담",
+    kakaoQrTitle: "카카오톡 오픈채팅 상담",
+    kakaoQrSubtitle: "휴대폰 카메라로 QR 코드를 스캔하거나 아래 버튼으로 바로 상담하세요.",
+    kakaoQrIdLabel: "카톡 아이디: kai00225",
+    kakaoQrOpenLink: "오픈채팅 바로 열기",
   },
   footer: {
-    sloganHighlight: "LA & 오렌지카운티의",
+    sloganHighlight: "LA & OC의",
     sloganRest: "프리미엄 자동차 딜러.",
     getInTouch: "상담 문의하기",
     explore: "메뉴",

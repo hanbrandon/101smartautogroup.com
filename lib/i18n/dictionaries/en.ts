@@ -59,8 +59,8 @@ export const en = {
       "Skip the traditional dealership waiting game. We leverage our extensive dealer network to secure exclusive auto loan rates and offer seamless door-to-door vehicle delivery directly to your home or office.",
   },
   featured: {
-    eyebrow: "Deals of the Month",
-    heading: "Exclusive Featured Vehicles",
+    eyebrow: "Limited-Time Offers",
+    heading: "Deals of the Month",
     enlargedAlt: "Enlarged featured vehicle from 101 Auto Group",
   },
   instagram: {
@@ -305,6 +305,11 @@ export const en = {
     phoneLabel: "Phone",
     emailLabel: "Email",
     officeAddressLabel: "Office Address",
+    kakaoQrBadge: "Instant Chat",
+    kakaoQrTitle: "KakaoTalk Consultation",
+    kakaoQrSubtitle: "Scan with your phone camera or open the chat link directly.",
+    kakaoQrIdLabel: "KakaoTalk ID: kai00225",
+    kakaoQrOpenLink: "Open KakaoTalk Chat",
   },
   footer: {
     sloganHighlight: "Your Premium Car Dealer in",

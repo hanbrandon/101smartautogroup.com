@@ -9,9 +9,15 @@ import {
     Car,
     BadgeDollarSign,
     Info,
+    ArrowUpRight,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/components/providers/i18n-provider';
+import {
+    KakaoQrModal,
+    KAKAO_OPEN_CHAT_URL,
+    KAKAO_QR_IMAGE,
+} from '@/components/ui/kakao-qr-modal';
 
 const COLORS = [
     { name: 'White', hex: '#FFFFFF' },
@@ -36,6 +42,7 @@ export const ContactSection = () => {
     const [status, setStatus] = useState<
         'idle' | 'loading' | 'success' | 'error'
     >('idle');
+    const [isKakaoQrOpen, setIsKakaoQrOpen] = useState(false);
 
     const [formData, setFormData] = useState({
         name: '',
@@ -169,6 +176,42 @@ export const ContactSection = () => {
                                         {t.contact.deliveryValue}
                                     </p>
                                 </div>
+                            </div>
+                        </div>
+
+                        {/* KakaoTalk QR Card */}
+                        <div className="mt-12 p-6 rounded-[28px] bg-theme-surface border border-theme-border max-w-md flex flex-col sm:flex-row items-center gap-6">
+                            <button
+                                type="button"
+                                onClick={() => setIsKakaoQrOpen(true)}
+                                aria-label={t.contact.kakaoQrTitle}
+                                className="w-32 h-32 p-2.5 bg-white rounded-2xl border border-theme-border shadow-xs shrink-0 hover:border-theme-accent transition-colors cursor-pointer"
+                            >
+                                <img
+                                    src={KAKAO_QR_IMAGE}
+                                    alt={t.contact.kakaoQrTitle}
+                                    className="w-full h-full object-contain rounded-lg"
+                                />
+                            </button>
+                            <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-2">
+                                <span className="text-[10px] font-black uppercase tracking-[0.25em] text-theme-accent">
+                                    {t.contact.kakaoQrBadge}
+                                </span>
+                                <h3 className="text-lg font-bold text-theme-fg">
+                                    {t.contact.kakaoQrTitle}
+                                </h3>
+                                <p className="text-xs font-semibold text-theme-fg-muted">
+                                    {t.contact.kakaoQrIdLabel}
+                                </p>
+                                <a
+                                    href={KAKAO_OPEN_CHAT_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-1 inline-flex items-center gap-1.5 bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] px-4 py-2 rounded-xl font-bold text-xs transition-all active:scale-95 shadow-xs"
+                                >
+                                    <span>{t.contact.kakaoQrOpenLink}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -674,6 +717,11 @@ export const ContactSection = () => {
 
             {/* Decorative background element */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-theme-accent-soft rounded-full blur-[120px] -z-10" />
+
+            <KakaoQrModal
+                isOpen={isKakaoQrOpen}
+                onClose={() => setIsKakaoQrOpen(false)}
+            />
         </section>
     );
 };
