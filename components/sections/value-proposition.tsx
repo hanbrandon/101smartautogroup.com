@@ -15,7 +15,11 @@ export const ValueProposition = () => {
           viewport={{ once: true }}
           className="text-4xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.98] mb-20 text-center md:text-left text-theme-fg"
         >
-          {t.valueProp.headingLine1} <br /> {t.valueProp.headingLine2} <br /> {t.valueProp.headingLine3}
+          {t.valueProp.headingLines.map((line, idx) => (
+            <span key={idx} className="block">
+              {line}
+            </span>
+          ))}
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-sm md:text-base text-theme-fg-muted pt-12 border-t border-theme-border">

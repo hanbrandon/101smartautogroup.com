@@ -45,9 +45,11 @@ export const en = {
     ctaKakao: "KakaoTalk ID: kai00225",
   },
   valueProp: {
-    headingLine1: "Finding the right car",
-    headingLine2: "should be as smooth as",
-    headingLine3: "the drive itself.",
+    headingLines: [
+      "Finding the right car",
+      "should be as smooth as",
+      "the drive itself.",
+    ],
     missionTitle: "The Mission.",
     missionBody:
       "As a premium car dealer in Los Angeles and Orange County, Jake Kim provides a transparent, hassle-free car buying and leasing experience. We negotiate the best auto deals to find the perfect vehicle for your lifestyle and budget.",
