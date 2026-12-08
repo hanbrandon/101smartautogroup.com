@@ -1,23 +1,38 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ZoomIn } from 'lucide-react';
-import { getGalleryImages, GalleryImage, DEFAULT_GALLERY_IMAGES } from '@/lib/sanity/queries';
+import type { GalleryImage } from '@/lib/sanity/queries';
+// Temporarily disconnected from Sanity Studio — re-enable when ready:
+// import { useEffect } from 'react';
+// import { getGalleryImages } from '@/lib/sanity/queries';
 import { useI18n } from '@/components/providers/i18n-provider';
+
+const LOCAL_FEATURED_IMAGES: GalleryImage[] = Array.from({ length: 16 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return {
+    _key: `dec-deal-${num}`,
+    image: `/featured/12/deal-${num}.png`,
+    alt: `101 Auto Group Featured Deal ${num}`,
+    folderTitle: 'December Deals',
+    folderId: 'local-12',
+  };
+});
 
 export const FeaturedCard = () => {
   const { t } = useI18n();
-  const [images, setImages] = useState<GalleryImage[]>(DEFAULT_GALLERY_IMAGES);
+  const [images] = useState<GalleryImage[]>(LOCAL_FEATURED_IMAGES);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  useEffect(() => {
-    getGalleryImages().then((data) => {
-      if (data && data.length > 0) {
-        setImages(data);
-      }
-    });
-  }, []);
+  // Temporarily disconnected from Sanity Studio:
+  // useEffect(() => {
+  //   getGalleryImages().then((data) => {
+  //     if (data && data.length > 0) {
+  //       setImages(data);
+  //     }
+  //   });
+  // }, []);
 
   const gridCols = images.length === 1
     ? 'grid-cols-1'
@@ -44,13 +59,14 @@ export const FeaturedCard = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: Math.min(idx * 0.05, 0.3) }}
               onClick={() => setSelectedImage(img.image)}
-              className="relative aspect-video rounded-[32px] overflow-hidden group cursor-pointer bg-theme-surface border border-theme-border shadow-sm"
+              className="relative aspect-[3/2] rounded-[24px] overflow-hidden group cursor-pointer bg-theme-surface border border-theme-border shadow-sm"
             >
               <img
                 src={img.image}
                 alt={img.alt}
+                loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
 
@@ -84,7 +100,7 @@ export const FeaturedCard = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative max-w-6xl w-full aspect-video rounded-[32px] overflow-hidden shadow-2xl"
+              className="relative max-w-6xl w-full aspect-[3/2] rounded-[32px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <img
