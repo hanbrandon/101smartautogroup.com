@@ -18,7 +18,7 @@ const LOCAL_FEATURED_IMAGES: GalleryImage[] = Array.from({ length: 16 }, (_, i) 
     folderTitle: 'December Deals',
     folderId: 'local-12',
   };
-});
+}).reverse();
 
 export const FeaturedCard = () => {
   const { t } = useI18n();
